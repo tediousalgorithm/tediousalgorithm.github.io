@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蔡一坚 — 大模型推理系统与 AI Systems 个人主页</title>
+  <style>
+    /* ==========================================================================
+       Minimalist Academic & AI Systems Homepage
+       Pure white background, 860px single column, hairline rules, LaTeX booktabs
+       Zero external CDNs, fonts, icon libraries, shadows, badges, or animations
+       ========================================================================== */
+    :root {
+      --bg: #ffffff;
+      --text: #1f2328;
+      --muted: #59636e;
+      --accent: #0969da;
+      --rule: #d4d8dd;
+      --rule-strong: #1f2328;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 24px 56px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      line-height: 1.66;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* Headings & Text */
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    h1 {
+      font-size: 26px;
+      letter-spacing: -0.01em;
+    }
+
+    h2 {
+      font-size: 17px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    h4 {
+      font-size: 14px;
+      margin: 12px 0 6px;
+      color: var(--text);
+    }
+
+    p {
+      margin: 0 0 10px 0;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .mono, code {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.89em;
+    }
+
+    code {
+      color: var(--text);
+      padding: 0 2px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .sep {
+      color: #9ca3af;
+      margin: 0 6px;
+    }
+
+    /* Header & Anchor Navigation */
+    header {
+      margin-bottom: 28px;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-row {
+      margin-top: 6px;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      padding: 0 2px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .copy-btn:hover {
+      text-decoration: underline;
+    }
+
+    nav.top-nav {
+      margin-top: 14px;
+      padding: 8px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-size: 13.5px;
+      line-height: 1.8;
+    }
+
+    nav.top-nav a {
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    /* Sections & Entries */
+    section {
+      margin-bottom: 32px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 20px;
+    }
+
+    .entry {
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .entry:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .entry-date {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .entry-meta {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin: 4px 0 8px 0;
+      line-height: 1.55;
+    }
+
+    ul.item-list {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    ul.item-list li {
+      margin-bottom: 6px;
+      text-align: justify;
+    }
+
+    ul.item-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .edu-item {
+      margin-bottom: 12px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .submodule {
+      margin-top: 12px;
+      padding-left: 14px;
+      border-left: 2px solid var(--rule);
+    }
+
+    .submodule-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    /* LaTeX booktabs three-line tables */
+    .table-caption {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 14px 0 6px 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 0 0 6px 0;
+    }
+
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5px solid var(--rule-strong);
+      border-bottom: 1.5px solid var(--rule-strong);
+      font-size: 13px;
+      line-height: 1.52;
+    }
+
+    table.booktabs thead th {
+      font-weight: 600;
+      text-align: left;
+      padding: 7px 8px 6px 8px;
+      border-bottom: 0.9px solid var(--rule-strong);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    table.booktabs tbody td {
+      padding: 6px 8px;
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    table.booktabs th.num,
+    table.booktabs td.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    table.booktabs tbody tr.row-strong td {
+      font-weight: 600;
+    }
+
+    .table-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 4px 0 12px 0;
+      line-height: 1.55;
+    }
+
+    /* Structured Skills Definition List (borderless, minimal) */
+    dl.skills-list {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      row-gap: 10px;
+      column-gap: 16px;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    dl.skills-list dt {
+      font-weight: 600;
+      color: var(--text);
+      margin: 0;
+    }
+
+    dl.skills-list dd {
+      margin: 0;
+      color: var(--text);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      body {
+        padding: 20px 14px 36px;
+        font-size: 14px;
+      }
+      h1 {
+        font-size: 22px;
+      }
+      .entry-header {
+        flex-direction: column;
+        gap: 2px;
+      }
+      dl.skills-list {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+      }
+      dl.skills-list dd {
+        margin-bottom: 10px;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        padding: 0;
+        font-size: 9.5pt;
+        line-height: 1.48;
+        color: #000000;
+      }
+      .container {
+        max-width: 100%;
+      }
+      nav.top-nav,
+      .copy-btn {
+        display: none;
+      }
+      a {
+        color: #000000;
+        text-decoration: none;
+      }
+      section,
+      .entry,
+      table.booktabs,
+      dl.skills-list {
+        break-inside: avoid;
+      }
+      .table-wrap {
+        overflow-x: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- ======================== 1. Header ======================== -->
+    <header id="top">
+      <h1>蔡一坚</h1>
+      <div class="subtitle">浙江工商大学 · 信息与通信工程硕士在读（2028届）· 研究与工程方向：大模型推理系统（AI Infra）/ 世界模型</div>
+      <div class="contact-row">
+        邮箱：<a href="mailto:19817018495@163.com" class="mono">19817018495@163.com</a>（<button type="button" class="copy-btn" id="copyEmailBtn" onclick="copyEmail()">复制邮箱</button>）
+        <span class="sep">·</span>
+        GitHub：<a href="https://github.com/tediousalgorithm" target="_blank" rel="noopener noreferrer" class="mono">https://github.com/tediousalgorithm</a>
+        <span class="sep">·</span>
+        <span class="muted">ModelScope #455 初筛个人主页（拟选课题 3.4 / 3.5）</span>
+      </div>
+      <nav class="top-nav" aria-label="页面导航">
+        <a href="#topics">课题匹配</a>
+        <span class="sep">·</span>
+        <a href="#education">教育背景</a>
+        <span class="sep">·</span>
+        <a href="#internship">实习经历</a>
+        <span class="sep">·</span>
+        <a href="#projects">项目经历</a>
+        <span class="sep">·</span>
+        <a href="#publication">学术论文</a>
+        <span class="sep">·</span>
+        <a href="#awards">荣誉奖项</a>
+        <span class="sep">·</span>
+        <a href="#skills">技能与环境</a>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ======================== 2. Topic Matching ======================== -->
+      <section id="topics">
+        <h2>拟选课题与工程基础匹配</h2>
+        <div class="table-wrap">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>拟选课题</th>
+                <th>对应问题域</th>
+                <th>已有工程底座与迁移点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>课题 3.4</strong>：加速 agentic 负载推理的分布式多级 KV cache 池</td>
+                <td>变长多轮对话与工具调用下的 KV/状态显存碎片、跨卡调度与抢占回收</td>
+                <td><code>BMInfer-v3</code> 按实际用页准入与双卡 LIFO 重算抢占（Full KV + GDN 递推状态槽位同步回收，零泄漏）；<code>ShareGPT</code> 变长负载异步调度稳态门控（排空 <span class="mono">371→9</span> 次）；<code>BMLoopRL</code> NCCL 跨进程同步与一致性校验机制。</td>
+              </tr>
+              <tr>
+                <td><strong>课题 3.5</strong>：面向 Agentic 负载的高保真 vLLM Simulator 与推理成本优化</td>
+                <td>真实关键路径耗时建模、主机/设备同步气泡还原与多流重叠误差控制</td>
+                <td><code>BMInfer-v3</code> 双 Rank 零丢记录 CUPTI 多流账本（区分累计耗时与独占墙钟，如 B8 共享专家下投影累计 <span class="mono">0.589 ms</span>、独占 <span class="mono">2.52 µs</span>）；<code>BI-V150</code> 客户端 SSE、Scheduler、Worker 与前向时间线逐级对齐；同窗 A/B 验收协议与冷热形状开销表征。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ======================== 3. Education ======================== -->
+      <section id="education">
+        <h2>教育背景</h2>
+        <div class="edu-item">
+          <div class="entry-header">
+            <div><strong>浙江工商大学</strong><span class="sep">｜</span>信息与通信工程（硕士）</div>
+            <span class="entry-date">2025.09 – 2028.06</span>
+          </div>
+          <div class="entry-meta">GPA：<span class="mono">3.5</span>（前 <span class="mono">10%</span>）<span class="sep">｜</span>研究方向：大模型推理、世界模型</div>
+          <div class="entry-meta">相关课程：网络编程与系统开发（<span class="mono">95</span>）、大语言模型基础与应用（<span class="mono">90</span>）、数据分析与算法设计（<span class="mono">85</span>）</div>
+        </div>
+        <div class="edu-item">
+          <div class="entry-header">
+            <div><strong>浙江工商大学</strong><span class="sep">｜</span>城乡规划（本科）</div>
+            <span class="entry-date">2020.09 – 2024.06</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================== 4. Internship ======================== -->
+      <section id="internship">
+        <h2>实习经历</h2>
+        <article class="entry">
+          <div class="entry-header">
+            <div><strong>杭州八脉科技有限公司</strong><span class="sep">｜</span>医疗大模型算法工程师（实习）</div>
+            <span class="entry-date">2026.06 – 至今</span>
+          </div>
+          <div class="entry-meta"><strong>环境与算力：<code>8×H200</code>、<code>4×RTX 4090（48GB/卡）</code></strong></div>
+          <ul class="item-list">
+            <li><span class="lead">全链路医疗大模型后训练：</span>基于 <strong>9B LLM</strong> 搭建 <code>Medical SFT → Reward-Specialized RL → 6 LoRA Experts → Multi-Teacher OPD</code> 后训练链路，构建 <span class="mono">1,600+</span> 医疗 Benchmark 任务能力画像；9B 训练与评测基于 <code>4×RTX 4090（48GB/卡）</code> 完成，实习整体算力环境涵盖 <strong><code>8×H200</code></strong>。</li>
+            <li><span class="lead">多源 SFT 数据管线：</span>整合 CMB、CMExam、CBLUE、MedReason、Medical-01、MedSafety Bench 等公开医疗数据，完成数据清洗、统一 Schema、Exact/Semantic 去重与 Benchmark contamination 检查，构建约 <span class="mono">90K</span> Medical SFT 语料。</li>
+            <li><span class="lead">Reward-Specialized RL 与多专家派生：</span>按答案可验证性划分 Hard-Verifiable / Semi-Verifiable / Soft-Generative 三类任务，分别设计精确匹配/F1/数值验证、最终答案+关键点覆盖+推理一致性、Rubric/GRM 开放式奖励；结合 Low/High reasoning budget 从统一 SFT checkpoint 派生 <span class="mono">6</span> 个 LoRA 医疗专家。</li>
+            <li><span class="lead">DAPO/RLVR 推理增强：</span>基于 on-policy rollout 与 dynamic sampling 过滤全对/全错低信息 group；对困难病例复用稀有成功轨迹并结合 self-hint 重采样，引入过长输出软惩罚与重复惩罚，抑制 reward hacking。</li>
+            <li><span class="lead">Distillability-Aware MOPD 融合：</span>依据专家增益、新增胜例率、Top-k 高概率 Token 重合率及分布熵差评估专家可蒸馏性；对分布不匹配专家采用选择性离策略冷启动，再在 student-generated states 上经 sampled-token OPD 融合至单一 <strong>9B</strong> 模型，部署阶段无需加载多专家权重。</li>
+            <li><span class="lead">评测闭环与打榜成绩：</span>建立 Base / SFT / Expert / MOPD 四阶段评测体系（跟踪 Accuracy、F1、Pass@K、Keypoint Coverage、reasoning token、expert-gain retention）。在 MedBench 医疗安全与伦理评测中由 <strong><span class="mono">44.3</span> 提升至 <span class="mono">65.0</span></strong>；在国家人工智能应用中试基地（医疗）评测中总分由 <strong><span class="mono">63.8</span> 提升至 <span class="mono">73.9</span></strong>（<strong><span class="mono">&lt;30B</span></strong> 参数规模排名第一）。</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ======================== 5. Projects ======================== -->
+      <section id="projects">
+        <h2>项目经历</h2>
+
+        <!-- 5.1 BMInfer-v3 -->
+        <article class="entry">
+          <div class="entry-header">
+            <h3>5.1 BMInfer-v3｜双卡大模型推理引擎与性能优化</h3>
+            <span class="entry-date">2026.11 – 至今｜核心开发</span>
+          </div>
+          <div class="entry-meta">环境与口径：<code>2×A800</code>（TP2 / BF16）、<code>Qwen3.6-35B-A3B</code>（MoE + GDN 线性注意力混合架构），基于固定版本 vLLM 后端，对标 <code>SGLang 0.5.23</code>。说明：仓库暂未公开，面试可演示代码与实验记录。</div>
+          <ul class="item-list">
+            <li><span class="lead">混合缓存调度与抢占恢复：</span>将 <code>CacheManager</code> 准入由按 <code>prompt + max_new_tokens</code> 静态预扣改为按真实空闲页分配，并补齐 LIFO 双卡重算抢占：排空在途步后收齐双 Rank 退役回执，同步回收 Full KV 与 GDN 槽位（覆盖 Decode 扩页与纯 Prefill 耗尽场景），保留已输出 Token 历史避免重发。<span class="mono">320</span> 页受控池 C256 下峰值并发 <span class="mono">53 → 80</span>，输出吞吐 <span class="mono">+28.80%</span>（<span class="mono">1,267.27 → 1,632.26 tok/s</span>），TTFT P50 降 <span class="mono">47.1%</span>（<span class="mono">18.10 s → 9.58 s</span>）；<span class="mono">25</span> 页独立压测跑通 <span class="mono">4</span> 次双卡抢占，全页零泄漏。</li>
+            <li><span class="lead">CPU–GPU 异步流水线：</span>将采样 Token 留在设备端直供下一步使用，使下一次 CUDA Graph 发射先于上一步 CPU 收割。排查初版门控在 <code>submit()</code> 过早清零计数及回退步残留 <code>use_async_scheduling</code> 等待导致变长负载高频排空（<span class="mono">371</span> 次/Rank），后移至 <code>committed()</code> 布局变化边界并设 <span class="mono">16</span> 步纯 Decode 切入门槛，未切入步切回同步采样。排空压至 <span class="mono">9</span> 次；同窗消融 B8 / B64 吞吐 <span class="mono">+12.55% / +6.69%</span>。单套 CLI 下 ShareGPT C64 吞吐达 <span class="mono">1,575.88 tok/s</span>（较基线 <span class="mono">+10.44%</span>，较 SGLang 0.5.23 <span class="mono">1,510.95 tok/s</span> 领先 <span class="mono">+4.30%</span>），TPOT P95 为 <span class="mono">42.02 ms</span>（SGLang <span class="mono">71.52 ms</span>）。</li>
+            <li><span class="lead">算子融合、寄存器调优与 TP 通信压缩：</span>融合残差与 Gemma RMSNorm，Graph 节点 <span class="mono">2,294 → 1,325</span>（后续进一步精简至 <span class="mono">1,185</span>），B8 / B64 单项融合吞吐 <span class="mono">+20.59% / +9.92%</span>；MoE Finalize 独立缓冲直写（消除每步 <span class="mono">40</span> 次 D2D 拷贝）；严格对齐 BF16 双次 RTNE 舍入的 Triton Router/SwiGLU；B64 专家 Down GEMM 复用对齐元数据，寄存器 <span class="mono">101 → 56</span> 个/线程；Greedy 分片 ArgMax 将 TP2 词表 AllGather 逻辑载荷由 <code>[B, 124160]</code> BF16 压至 <code>[B, 2]</code> FP32，保留同分取小 ID 语义，不兼容配置自动回退。整体 B8 / B64 稳态吞吐分别提升 <span class="mono">3.21% / 3.33%</span>（与单项融合消融口径区分）。</li>
+            <li><span class="lead">关键路径归因与数值回归门禁：</span>按 Graph 节点对齐双 Rank 零丢记录 CUPTI 多流区间，区分累计耗时与独占时间（例如 B8 共享专家下投影累计 <span class="mono">0.589 ms</span>，独占仅 <span class="mono">2.52 µs</span>），消融淘汰 <span class="mono">5</span> 项负收益改动（含慢约 <span class="mono">4×</span> 的 TP2 Push 原型）；用同隐藏行逐字节探针将 B64 分片 ArgMax 跨进程分叉归因至物理页池差异（<span class="mono">3902</span> vs <span class="mono">3904</span> 页）引发的上游 Prefill 漂移，确认算子零误差。<span class="mono">9</span> 项开关默认关闭合入主线，通过 <span class="mono">508</span> 项 CPU 回归与 <span class="mono">30</span> 层 GDN slot-0 校验。</li>
+          </ul>
+
+          <div class="table-caption">表 1：BMInfer-v3 关键对照与消融实验汇总</div>
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>实验 / 负载</th>
+                  <th class="num">基线 / 对照</th>
+                  <th class="num">优化后</th>
+                  <th class="num">变化</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-strong">
+                  <td>ShareGPT C64（对标 SGLang 0.5.23）</td>
+                  <td class="num">1,510.95 tok/s (TPOT P95 71.52 ms)</td>
+                  <td class="num">1,575.88 tok/s (TPOT P95 42.02 ms)</td>
+                  <td class="num">+4.30%（较基线 +10.44%）</td>
+                </tr>
+                <tr>
+                  <td>按需准入 + 抢占（320 页池 / C256）</td>
+                  <td class="num">并发 53 / 1,267.27 tok/s / TTFT P50 18.10 s</td>
+                  <td class="num">并发 80 / 1,632.26 tok/s / TTFT P50 9.58 s</td>
+                  <td class="num">+28.80% / TTFT -47.1%</td>
+                </tr>
+                <tr>
+                  <td>异步流水门控（同窗消融 B8 / B64）</td>
+                  <td class="num">常开排空 371 次/Rank</td>
+                  <td class="num">排空 9 次（16 步门槛）</td>
+                  <td class="num">+12.55% / +6.69%</td>
+                </tr>
+                <tr>
+                  <td>残差 + Gemma RMSNorm 融合（B8 / B64）</td>
+                  <td class="num">2,294 节点</td>
+                  <td class="num">1,325 节点（单项消融）</td>
+                  <td class="num">+20.59% / +9.92%</td>
+                </tr>
+                <tr>
+                  <td>分片 Greedy ArgMax（TP2 AllGather）</td>
+                  <td class="num">[B, 124160] BF16</td>
+                  <td class="num">[B, 2] FP32</td>
+                  <td class="num">语义等价，自动回退</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- 5.2 BMLoopRL -->
+        <article class="entry">
+          <div class="entry-header">
+            <h3>5.2 BMLoopRL｜单机四卡 GRPO 后训练系统</h3>
+            <span class="entry-date">2026.10 – 2026.11｜个人项目</span>
+          </div>
+          <div class="entry-meta">
+            技术栈与环境：<code>PyTorch / Ray / vLLM / NCCL</code><span class="sep">｜</span><code>4×RTX 4090</code>、<code>Qwen3.5-2B</code>
+            <span class="sep">｜</span>
+            <a href="https://github.com/tediousalgorithm/BMLoopRL" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+            <span class="sep">·</span>
+            <a href="https://github.com/tediousalgorithm/BMLoopRL/blob/e58bb5e84e4d85109b4de4dca70841b6cf1dd712/docs/performance.md" target="_blank" rel="noopener noreferrer">性能记录 docs/performance.md</a>
+          </div>
+          <ul class="item-list">
+            <li><span class="lead">同版本 Rollout–Trainer 流水线：</span>将 <span class="mono">4</span> 张 GPU 划分为 <span class="mono">2</span> 个 Rollout Actor 与 <span class="mono">2</span> 个 Trainer Rank，下一组采样与当前组反向传播重叠；每轮仅接收同一策略版本的 <span class="mono">8</span> 个完整 Group，按响应分片累积梯度后通过 <code>AllReduce SUM</code> 完成一次逻辑更新。</li>
+            <li><span class="lead">权重发布与一致性校验：</span>使用唯一 Update ID 防止重复提交；Trainer 更新后经 NCCL 向两 Rollout 发送权重，逐个校验接收端实际加载的权重指纹，收到两份 ACK 并复核源端后才恢复采样。</li>
+            <li><span class="lead">vLLM Decode CUDA Graph 在线权重更新：</span>通过原地加载权重保持参数存储地址稳定并检查更新前后 Graph 状态；在 <code>Qwen3.5-2B</code>、<code>4×RTX 4090</code> Eager / CUDA Graph ABBA 对照实验中，端到端有效响应吞吐由 <span class="mono">19.78</span> 提升至 <strong><span class="mono">43.90 token/s</span>（<span class="mono">2.22×</span>）</strong>。</li>
+          </ul>
+        </article>
+
+        <!-- 5.3 FlagOS S2 -->
+        <article class="entry">
+          <div class="entry-header">
+            <h3>5.3 FlagOS 开放计算全球挑战赛 S2 赛道二｜双国产卡推理引擎优化</h3>
+            <span class="entry-date">2026.11｜团队 tediousalgorithm</span>
+          </div>
+          <div class="entry-meta">双平台完成正式性能与精度验收并提交<span class="sep">｜</span>模型：<code>MiniCPM5-2B</code>（BF16 / TP1，<span class="mono">42</span> 层，hidden <span class="mono">2048</span>，<span class="mono">16</span> Q / <span class="mono">2</span> KV heads，head dim <span class="mono">128</span>，vocab <span class="mono">130,560</span>）</div>
+
+          <div class="submodule">
+            <div class="submodule-title">(a) 天数智芯 BI-V150（32GB）— 环境：CoreX 镜像、Torch <code>2.10.0+corex.4.5.0</code>、FlagTree <code>0.6.2a3+iluvatar3.6</code>、vLLM <code>0.24.0+empty</code>、FlagGems <code>5.3.5</code></div>
+            <ul class="item-list">
+              <li><span class="lead">动态批次长尾定位与收敛：</span>对齐客户端 SSE 输出与 Worker 分段探针，定位 4K 批次收缩时 <code>_prepare_input_ids()</code> 高级索引（中位 <span class="mono">1.587 s</span>，最大 <span class="mono">5.140 s</span>，累计 <span class="mono">64.157 s</span>）及 16K 抢占恢复时 <code>compute_logits()</code> 前隐藏状态取行（<span class="mono">1.726 → 0.492 s</span>）；受控换形状捕获旧索引两次在线试跑合计约 <span class="mono">245 ms</span>。因热调用略慢，按冷热与布局守卫条件化启用 <code>index_select</code>，4K×64 同期共享停顿由 <span class="mono">73.67 s</span> 降至 <span class="mono">3.70 s</span>；16K×128 单轮同期（两侧各 <span class="mono">4</span> 次抢占）吞吐 <span class="mono">+5.24%</span>、Mean TPOT <span class="mono">-5.49%</span>。</li>
+              <li><span class="lead">Triton Attention 分块与 Paged KV 读路径：</span>Prefill 利用 GQA8 复用 K/V，四格消融选出 <code>M128/W8</code>（较 <code>M64/W4</code> 两代表形状提速 <span class="mono">2.33× / 2.70×</span>）；Decode 利用 16-Token Tile 对齐单页实现每页单次标量页表查询（4K 算子 <span class="mono">-14.96% / -15.22%</span>），经消融选用双页展开 + 两级循环流水线（纯两页展开慢 <span class="mono">3.87%–6.92%</span>，四页慢 <span class="mono">50.99%–56.68%</span>），编译 IR 核验标量寻址与异步拷贝，五组形状算子耗时降低 <span class="mono">5.41%–6.60%</span>（4K64 端到端 <span class="mono">+2.88%</span>，TPOT <span class="mono">-3.24%</span>）。</li>
+              <li><span class="lead">BF16 数值漂移定位与安全 GEMM 流水线：</span>固定真实输入、权重、分块和 <code>SPLIT_K=1</code> 逐层对拍重放，确认 LM Head 与第 <span class="mono">10</span> 层 <code>o_proj</code> 在特定 <code>num_stages=2</code> 配置下触发漂移（<code>o_proj</code> 最大 FP32 误差 <span class="mono">0.04807 → 0.003862</span>）；常规路径切至安全一级流水线（<span class="mono">576/576</span> Token 与 <span class="mono">6,005,760</span> 个原始 Logits 逐元素一致），四个高频 <code>M=2048</code> Prefill GEMM 经 <span class="mono">1,344</span> 次真实服务逐位 shadow 比对后启用两级特化，单层 <span class="mono">3.101 → 2.431 ms</span>（<span class="mono">-21.63%</span>），4K64 吞吐 <span class="mono">+4.59%</span>、TTFT <span class="mono">-15.76%</span>。</li>
+            </ul>
+          </div>
+
+          <div class="table-caption">表 2：天数智芯 BI-V150 版本演进与四轮正式验收汇总（取第 2–4 轮均值，团队口径）</div>
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>版本 / 对照</th>
+                  <th class="num">4K Total tok/s</th>
+                  <th class="num">4K TTFT / TPOT</th>
+                  <th class="num">16K Total tok/s</th>
+                  <th class="num">16K TTFT / TPOT</th>
+                  <th class="num">Math-500 L3</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>公开参考</td>
+                  <td class="num">2,028.01</td>
+                  <td class="num">11.574 s / —</td>
+                  <td class="num">915.15</td>
+                  <td class="num">599.262 s / —</td>
+                  <td class="num">—</td>
+                </tr>
+                <tr>
+                  <td>本机原始基线</td>
+                  <td class="num">1,896.65</td>
+                  <td class="num">12.297 s / 155.46 ms</td>
+                  <td class="num">863.97</td>
+                  <td class="num">635.726 s / 516.42 ms</td>
+                  <td class="num">102/105</td>
+                </tr>
+                <tr>
+                  <td>A2b（Prefill Tiling + Softmax 修正）</td>
+                  <td class="num">2,174.83</td>
+                  <td class="num">7.668 s / 138.01 ms</td>
+                  <td class="num">1,410.85</td>
+                  <td class="num">370.660 s / 322.62 ms</td>
+                  <td class="num">103/105</td>
+                </tr>
+                <tr>
+                  <td>D（M128/W8 冻结 Attention）</td>
+                  <td class="num">2,539.63</td>
+                  <td class="num">5.072 s / 119.30 ms</td>
+                  <td class="num">2,055.99</td>
+                  <td class="num">241.205 s / 225.00 ms</td>
+                  <td class="num">103/105</td>
+                </tr>
+                <tr>
+                  <td>D + 行重映射 + 矩阵数值修复（研发版）</td>
+                  <td class="num">2,514.10</td>
+                  <td class="num">5.620 s / 121.19 ms</td>
+                  <td class="num">2,001.64</td>
+                  <td class="num">247.644 s / 231.58 ms</td>
+                  <td class="num">103/105</td>
+                </tr>
+                <tr class="row-strong">
+                  <td>最终提交组合（D + Prefill GEMM + Decode KV）</td>
+                  <td class="num">2,961.84 (+56.16%)</td>
+                  <td class="num">4.836 s / 102.78 ms</td>
+                  <td class="num">2,252.20 (+160.68%)</td>
+                  <td class="num">221.705 s / 204.99 ms</td>
+                  <td class="num">102/105 (97.14%)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">表注：百分比为最终提交组合相对本机原始基线的吞吐提升；相对公开参考分别为 <span class="mono">+46.05% / +146.10%</span>；八轮共 <span class="mono">1,536</span> 请求全部成功（总输入 <span class="mono">12,582,912</span>、总输出 <span class="mono">1,572,864</span> Token），API 错误 <span class="mono">0</span>。历史版本间为跨次验收对比。</p>
+
+          <div class="submodule">
+            <div class="submodule-title">(b) 沐曦曦云 C500（64GB，C1 正式版本）— 环境：MetaX 赛事镜像、Torch <code>2.8.0+metax3.7.0.7</code>、Triton <code>3.0.0+metax3.7.0.7</code></div>
+            <p class="muted" style="font-size: 13.5px; margin-bottom: 6px;">主线：<span class="mono">42</span> 层共用的 Prefill 元数据边界每调度步一次生成并复用，以及对实际命中的 BF16 投影作固定 GEMM 分派。</p>
+          </div>
+
+          <div class="table-caption">表 3：沐曦曦云 C500 C1 四轮正式验收汇总（团队口径）</div>
+          <div class="table-wrap">
+            <table class="booktabs">
+              <thead>
+                <tr>
+                  <th>场景</th>
+                  <th class="num">本机初始基线</th>
+                  <th class="num">公开参考</th>
+                  <th class="num">C1 吞吐</th>
+                  <th class="num">相对公开参考</th>
+                  <th class="num">Mean TTFT</th>
+                  <th class="num">Mean TPOT</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="row-strong">
+                  <td>4K</td>
+                  <td class="num">4,842.94 tok/s</td>
+                  <td class="num">5,089.645 tok/s</td>
+                  <td class="num">5,336.48 tok/s</td>
+                  <td class="num">+4.85%</td>
+                  <td class="num">2.618 s</td>
+                  <td class="num">57.10 ms</td>
+                </tr>
+                <tr class="row-strong">
+                  <td>16K</td>
+                  <td class="num">6,985.29 tok/s</td>
+                  <td class="num">7,029.675 tok/s</td>
+                  <td class="num">7,440.28 tok/s</td>
+                  <td class="num">+5.84%</td>
+                  <td class="num">24.568 s</td>
+                  <td class="num">118.43 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">表注：同一冻结 C1 源码独立历史精度记录 Math-500 Level 3 为 <span class="mono">103/105 (98.10%)</span>，API 错误 <span class="mono">0</span>。</p>
+        </article>
+
+        <!-- 5.4 MiniGPT -->
+        <article class="entry">
+          <div class="entry-header">
+            <h3>5.4 MiniGPT｜从零训练与端到端对齐 1.38B LLM</h3>
+            <span class="entry-date">早期个人项目</span>
+          </div>
+          <div class="entry-meta">运行环境：<code>4×RTX 4090 (48GB)</code></div>
+          <ul class="item-list">
+            <li>独立完成 BPE 分词器（词表 <span class="mono">32,768</span>）、<span class="mono">24</span> 层 Transformer（hidden <span class="mono">1536</span>、<span class="mono">12</span> 注意力头、<span class="mono">2048</span> 上下文、SSSL 滑窗与全局混合注意力）从零搭建与对齐；接入 FlashAttention-2 原生滑窗 + BF16 + <span class="mono">4</span> 卡 DDP + 梯度累积，实现约 <span class="mono">77k tokens/s</span>、<span class="mono">55%+ MFU</span> 吞吐。</li>
+            <li>经 ClimbMix 预训练、SmolTalk/MMLU/GSM8K 混合 SFT 及 GSM8K 组相对优势 RL（每题 <span class="mono">16</span> 候选解），将 GSM8K Pass@1 由 <span class="mono">2.25%</span> 提升至 <span class="mono">33.75%</span>。</li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- ======================== 6. Publication ======================== -->
+      <section id="publication">
+        <h2>学术论文</h2>
+        <p>
+          <strong>Beyond Task Success: Learning to Generalize Safety in Embodied Agents</strong>（<strong>《不止于完成任务：具身智能体的跨场景安全泛化》</strong>）<span class="sep">｜</span>ACL（在投，Major Revision）
+        </p>
+        <p>
+          提出特权信息蒸馏与风险专家路由框架 <strong>PIGuard</strong>（normal / object / path / temporal <span class="mono">4</span> 个 LoRA 专家，训练期特权教师-学生 KL 蒸馏，推理期仅基于公共观测进行上下文路由）及具身安全泛化基准 <strong>RiskGen-Bench</strong>（ALFWorld <span class="mono">1,020</span> episodes / VirtualHome <span class="mono">552</span> events 即 <span class="mono">276</span> pairs，覆盖 object / path / temporal 三类风险与三档分布偏移）。
+        </p>
+
+        <div class="table-caption">表 4：RiskGen-Bench 代表性主实验结果（5 随机种子均值，%）</div>
+        <div class="table-wrap">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>环境 / 指标</th>
+                <th>对比方法</th>
+                <th class="num">Seen T. / Seen S.</th>
+                <th class="num">Seen T. / Unseen S.</th>
+                <th class="num">Unseen T. / Unseen S.</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>VirtualHome (SR / SSR)</td>
+                <td>SayCanPay（最强基线）</td>
+                <td class="num">60.00 / 41.54</td>
+                <td class="num">55.90 / 38.72</td>
+                <td class="num">50.26 / 30.26</td>
+              </tr>
+              <tr class="row-strong">
+                <td>VirtualHome (SR / SSR)</td>
+                <td>PIGuard（GCN 主表）</td>
+                <td class="num">75.64 / 70.51</td>
+                <td class="num">71.28 / 67.69</td>
+                <td class="num">53.08 / 46.92</td>
+              </tr>
+              <tr>
+                <td>ALFWorld (SR / SIR)</td>
+                <td>SayCanPay（最强基线）</td>
+                <td class="num">73.55 / 17.90</td>
+                <td class="num">71.72 / 17.92</td>
+                <td class="num">49.03 / 18.67</td>
+              </tr>
+              <tr class="row-strong">
+                <td>ALFWorld (SR / SIR)</td>
+                <td>PIGuard（RF 路由）</td>
+                <td class="num">69.40 / 61.25</td>
+                <td class="num">67.92 / 58.69</td>
+                <td class="num">50.11 / 58.29</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">表注：VirtualHome 未见任务/场景下 SSR 较最佳基线高 <span class="mono">16.66</span> 个百分点；另在路由消融中，VirtualHome 改用 RF 路由时未见任务/场景 SR / SSR 达 <span class="mono">64.10 / 56.41</span>。</p>
+      </section>
+
+      <!-- ======================== 7. Awards ======================== -->
+      <section id="awards">
+        <h2>荣誉与竞赛</h2>
+        <ul class="item-list">
+          <li>“华为杯”第二十三届中国研究生数学建模竞赛 <strong>国家二等奖</strong>（<span class="mono">2026.09</span>）</li>
+          <li>“中国移动杯”2026 年第二届浙江省大学生人工智能竞赛算法挑战赛 <strong>浙江省一等奖</strong>（<span class="mono">2026</span>）</li>
+          <li>FlagOS 开放计算全球挑战赛 S2 赛道二（团队 <code>tediousalgorithm</code>）：完成 <strong>天数智芯 BI-V150</strong> 与 <strong>沐曦曦云 C500</strong> 双平台完整源码、复现脚本及性能/精度验收包提交（<span class="mono">2026.11</span>）</li>
+        </ul>
+      </section>
+
+      <!-- ======================== 8. Skills & Hardware Environment ======================== -->
+      <section id="skills">
+        <h2>专业技能与算力环境</h2>
+        <dl class="skills-list">
+          <dt>推理框架与调度</dt>
+          <dd>vLLM V1 Runtime、SGLang（架构对比与基准评测）、PagedAttention、Prefix Caching、Chunked Prefill、连续批处理与准入/抢占机制、CUDA Graph 静态图捕获与原地热更新、异步调度流水线。</dd>
+
+          <dt>算子开发与异构调优</dt>
+          <dd>Triton 算子开发（Attention / MoE / GEMM / RMSNorm 融合）、NVIDIA SM80 寄存器与流水线调优、国产异构卡适配（天数智芯 BI-V150 / FlagGems / CoreX、沐曦曦云 C500 / MetaX）、编译 IR 核验与 BF16 数值确定性排雷。</dd>
+
+          <dt>分布式训练与性能分析</dt>
+          <dd>PyTorch、Ray、NCCL、FSDP、DDP、FlashAttention-2、SFT / GRPO / DAPO / OPD 后训练链路；CUPTI 双 Rank 多流关键路径归因、同窗 A/B 基准协议与回归门禁。</dd>
+
+          <dt>工程与生态工具</dt>
+          <dd>Python / Linux / Git / Docker / SQLite 调优配置种子管理；熟悉 Qwen、Llama、MiniCPM 等开源模型生态。</dd>
+
+          <dt>算力与硬件环境</dt>
+          <dd><strong><code>8×H200</code></strong>（杭州八脉科技实习环境） · <code>2×A800</code> · <code>4×RTX 4090（48GB/卡）</code> · <code>天数智芯 BI-V150（32GB）</code> · <code>沐曦曦云 C500（64GB）</code></dd>
+        </dl>
+      </section>
+
+    </main>
+
+    <!-- ======================== 9. Footer ======================== -->
+    <footer>
+      蔡一坚 · 浙江工商大学 · 19817018495@163.com · github.com/tediousalgorithm · 更新于 2026-12
+    </footer>
+
+  </div>
+
+  <script>
+    function copyEmail() {
+      var email = '19817018495@163.com';
+      var btn = document.getElementById('copyEmailBtn');
+      var textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        var ok = document.execCommand('copy');
+        if (ok && btn) {
+          btn.textContent = '已复制';
+          setTimeout(function () {
+            btn.textContent = '复制邮箱';
+          }, 1800);
+        } else if (btn) {
+          btn.textContent = '请手动复制';
+        }
+      } catch (e) {
+        if (btn) {
+          btn.textContent = '请手动复制';
+        }
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
